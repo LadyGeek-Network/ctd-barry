@@ -28,7 +28,7 @@ from engine import envoyer, pause, afficher, creer_paquet, creer_defense, creer_
 
 # --- La partie ---
 plein_ecran = True          # True : le jeu s'ouvre en plein écran ; False : dans une fenêtre
-credits_depart = 1000        # crédits pour acheter tes premières défenses
+credits_depart = 200        # crédits pour acheter tes premières défenses
 vie_serveur = 30            # si elle tombe à 0, le serveur est compromis
 nombre_vagues = 20          # vagues à tenir pour gagner (0 = mode survie : vagues sans fin, record à battre)
 difficulte = "normal"       # "facile", "normal", "difficile" ou "tres difficile" (un record pour chaque niveau)
@@ -185,7 +185,15 @@ def vague(numero):
 # dans envoyer() et dans les événements. Le nom, lui, est celui affiché à l'écran.
 #
 # Exemple : enlève le # au début de la ligne pour l'essayer.
-# creer_paquet("cheval", nom="Cheval de Troie", vie=80, vitesse=90, attaque=4, recompense=12, couleur="rose", forme="bombe")
 
+creer_defense("sonde", nom="Sonde IDS",
+              prix=70, degats=10, portee=160, cadence=2,
+              couleur="blanc", forme="antenne") # creer_paquet("cheval", nom="Cheval de Troie", vie=80, vitesse=90, attaque=4, recompense=12, couleur="rose", forme="bombe")
+
+creer_amelioration("sonde", "A",
+                   nom="Puissance", prix=30, degats=5)
+
+creer_amelioration("sonde", "B",
+                   nom="Portée", prix=30, portee=20)
 
 lancer(globals())   # ne touche pas à cette ligne : elle lance le jeu
