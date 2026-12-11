@@ -177,6 +177,8 @@ def vague(numero):
         envoyer("rancongiciel")
     if numero >= 6:
         envoyer("chiffre")
+    if numero == 15:
+        afficher("Attention : menace critique !", "danger")
 
 
 # =============================================================================
